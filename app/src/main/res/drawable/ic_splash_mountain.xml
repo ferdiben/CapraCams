@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <!-- Cerchio di sfondo -->
+    <path
+        android:fillColor="#1B4D7E"
+        android:pathData="M120,40 A80,80 0 1,1 119.9,40 Z" />
+
+    <!-- Profilo montagna posteriore -->
+    <path
+        android:fillColor="#4A7C59"
+        android:pathData="M56,154 L100,96 L132,134 L152,110 L184,154 Z" />
+
+    <!-- Profilo montagna principale + nevaio -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M68,154 L112,86 L156,154 Z" />
+    <path
+        android:fillColor="#CFE2F3"
+        android:pathData="M112,86 L126,108 L116,112 L110,105 L101,111 Z" />
+</vector>
