@@ -395,7 +395,7 @@ private struct HourlyTable: View {
         _ label: String,
         hours: [HourlyForecast],
         shaded: Bool,
-        @ViewBuilder cell: (HourlyForecast) -> Cell
+        @ViewBuilder @escaping cell: (HourlyForecast) -> Cell
     ) -> some View {
         HStack(spacing: 0) {
             Text(label)
