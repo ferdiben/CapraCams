@@ -93,7 +93,8 @@ enum TimelapseStorage {
 
     static func isValidImage(_ url: URL) -> Bool {
         guard let data = try? Data(contentsOf: url), !data.isEmpty else { return false }
-        return UIImage(data: data)?.size.width ?? 0 > 0
+        guard let image = UIImage(data: data) else { return false }
+        return image.size.width > 0 && image.size.height > 0
     }
 
     static func listFrameFiles(_ sessionDir: URL) -> [URL] {

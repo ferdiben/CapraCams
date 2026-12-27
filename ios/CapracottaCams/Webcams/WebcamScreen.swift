@@ -431,9 +431,8 @@ private struct ZoomableWebcamPage: View {
             .frame(width: proxy.size.width, height: proxy.size.height)
             .clipped()
             .contentShape(Rectangle())
-            .gesture(
-                SimultaneousGesture(magnifyGesture(proxy.size), panGesture(proxy.size))
-            )
+            .gesture(magnifyGesture(proxy.size))
+            .simultaneousGesture(panGesture(proxy.size))
             .onTapGesture(count: 2) {
                 let next: CGFloat = scale > 1.05 ? 1 : doubleTapZoom
                 withAnimation(.easeInOut(duration: 0.2)) {
