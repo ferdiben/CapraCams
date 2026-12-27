@@ -2,7 +2,10 @@ name: iOS build
 
 on:
   push:
-    branches: [ios]
+    branches: [ios, main]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
   workflow_dispatch:
 
 jobs:
@@ -27,5 +30,21 @@ jobs:
             -scheme CapracottaCams \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO \
             build
+
+      - name: Package app for Simulator
+        run: |
+          APP_PATH="build/DerivedData/Build/Products/Debug-iphonesimulator/CapracottaCams.app"
+          test -d "$APP_PATH"
+          mkdir -p build/artifact
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" build/artifact/CapracottaCams-simulator.zip
+          ls -lh build/artifact
+
+      - name: Upload Simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: CapracottaCams-simulator
+          path: ios/build/artifact/CapracottaCams-simulator.zip
+          if-no-files-found: error
