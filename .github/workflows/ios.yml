@@ -2,7 +2,7 @@ name: iOS build
 
 on:
   push:
-    branches: [ios, main]
+    branches: [ios]
     paths:
       - 'ios/**'
       - '.github/workflows/ios.yml'
